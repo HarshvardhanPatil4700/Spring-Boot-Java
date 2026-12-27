@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Schema(rules) of pom file -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<!-- version of pom(NOTE- it is not the maven version).This tells Maven which POM model version this file follows-->
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- the <parent> tag enables project inheritance, allowing a child pom.xml to reuse configurations, dependencies, plugins, and properties defined in a parent -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.2</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+
+    <!--Maven coordinates - GAV (groupId,ArtifactId,Version) - they uniquely identify a project or dependency. -->
+	<groupId>com.example</groupId>
+	<artifactId>demo</artifactId>
+	<version>0.0.1-SNAPSHOT-${author.name}</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+
+	<!--The <properties> tag is used to define reusable values in the POM. basically, it used to define key value pair as:- <key>value</key> to use it in the pom.xml file (Eg:used in version of GAV -> using ${keyName} -->
+	<properties>
+		<java.version>25</java.version>
+		<author.name>Harsh</author.name>
+	</properties>
+
+	<!--The <dependencies> section contains all the external libraries required by the project (for dependeeency - refer mvnrepository) -->
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<version>9.5.0</version>
+		</dependency>
+	</dependencies>
+
+<!--The	<packaging> tag tells Maven what type of output should be created.options are: jar(Default),war,pom-->
+	<packaging>jar</packaging>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+
+<!--A private repository can be configured in pom.xml like this:
+<repositories>
+	<repository>
+		<id>company-repo</id>
+		<url>https://repo.company.com/maven2</url>
+	</repository>
+</repositories>-->
+
+<!--Note:
+super pom - parent of all pom
+effective pom - maven finally uses this. It is (pom + super pom) -->
+
