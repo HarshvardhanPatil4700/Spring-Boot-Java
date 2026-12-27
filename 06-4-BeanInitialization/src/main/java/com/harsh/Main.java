@@ -1,17 +1,23 @@
 package com.harsh;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+        // In Eager Initialization, Spring creates the bean as soon as the application context starts. For singleton beans, this is the default behavior. When we initialize the Spring IoC container (context) the objects (classes with @Component) are created immediately
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+        // Lazy initialization means: Do not create the bean during startup. Create it only when someone actually asks for it. Here, Spring knows about OrderService and PaymentService, but it does not immediately create the object. Spring only keeps the bean definition. The actual object is created only when someone asks for it
+        OrderService order = context.getBean(OrderService.class);
+        PaymentService payment = context.getBean(PaymentService.class);
     }
 }
+/*
+1. Default Bean initialization :
+Singleton -> Eager initialization
+Prototype -> Lazy initialization
+
+2. We can make the Lazy initialization in Singleton Bean by using the @Lazy annotation. But for prototype Beans, we cannot make it Eager initialization.
+Hence, for Lazy initialization, Either annotate all the classes with @Lazy annotation or make the classes Scope as prototype: @Scope("prototype")
+ */
