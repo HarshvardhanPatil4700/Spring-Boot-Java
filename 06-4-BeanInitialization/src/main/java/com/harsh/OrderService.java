@@ -8,13 +8,22 @@ import org.springframework.stereotype.Component;
 // for the Lazy initialization, we need an annotation for it as:
 @Lazy
 public class OrderService {
+    PaymentService paymentService;
+
 //    public OrderService() {
 //        System.out.println("OrderService created");
 //    }
 
     // public OrderService(PaymentService paymentService) {
+    // Here, Spring does not need to create the real PaymentService immediately while creating OrderService. It can inject a proxy. The real PaymentService is resolved later when it is actually used
     public OrderService(@Lazy PaymentService paymentService) {
+        this.paymentService = paymentService;
         System.out.println("OrderService created");
+    }
+
+    public void placeOrder() {
+        paymentService.pay();
+        System.out.println("Order placed");
     }
 }
 /*
@@ -43,4 +52,9 @@ public OrderService(@Lazy PaymentService paymentService) {
     System.out.println("OrderService created");
 }
 Instead of writing it above PaymentService class defn
+
+5. OrderService - Eager & PaymentService - Lazy and DI is as follows: public OrderService(@Lazy PaymentService paymentService)
+As OrderService object is created as it is Eager, and No Object of PaymentService is created as it is has no call and it is Lazy
+Also The Autowiring will not happen bcoz The DI is Lazy. It will be created only when the placeOrder() is called which calls PaymentService
+
  */

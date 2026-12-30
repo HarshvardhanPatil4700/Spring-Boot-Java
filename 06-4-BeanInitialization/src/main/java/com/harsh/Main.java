@@ -10,7 +10,9 @@ public class Main {
 
         // Lazy initialization means: Do not create the bean during startup. Create it only when someone actually asks for it. Here, Spring knows about OrderService and PaymentService, but it does not immediately create the object. Spring only keeps the bean definition. The actual object is created only when someone asks for it
         OrderService order = context.getBean(OrderService.class);
-        PaymentService payment = context.getBean(PaymentService.class);
+        order.placeOrder();
+
+        // PaymentService payment = context.getBean(PaymentService.class);
     }
 }
 /*
